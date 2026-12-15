@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-pharma
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.pharmaritsureki.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-pharma")
+  (:iri-base "https://itonami.cloud/ns/pharma-ritsureki#")
+
+  (class :pharma-ritsureki/KampoSeihin
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-ritsureki/DomainGovernedArtifact])
+    (:primary-key :pharma-ritsureki/entityId)
+    (:required [:pharma-ritsureki/entityId :pharma-ritsureki/seihinMeisho :pharma-ritsureki/romajiMeisho :pharma-ritsureki/zaikeiBango :pharma-ritsureki/seisakuKaisha :pharma-ritsureki/katsuyaku :pharma-ritsureki/shoutouhi])
+    (:invariant "A KampoSeihin must have at least one active KoukiKiroku with shinsaKesshou equal to 'approved' before its katsuyaku property can be set to t")
+    (:meaning "Invariant enforcement on product lifecycle"))
+
+  (class :pharma-ritsureki/RinshouKyouju
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-ritsureki/DomainGovernedArtifact])
+    (:primary-key :pharma-ritsureki/entityId)
+    (:required [:pharma-ritsureki/entityId :pharma-ritsureki/kenkyuuMeisho :pharma-ritsureki/shikenBango :pharma-ritsureki/shikenSoudan :pharma-ritsureki/shikenKaidan :pharma-ritsureki/shikenKaishi :pharma-ritsureki/shikenShuuryou])
+    (:invariant "A RinshouKyouju cannot have waishoStatus set to true unless at least one associated KoukiKiroku exists with kourokuShurui equal to 'IRB-fili")
+    (:meaning "Clinical study lifecycle governance"))
+
+  (class :pharma-ritsureki/KuzuriChain
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-ritsureki/DomainGovernedArtifact])
+    (:primary-key :pharma-ritsureki/entityId)
+    (:required [:pharma-ritsureki/entityId :pharma-ritsureki/chainMeisho :pharma-ritsureki/chainShurui :pharma-ritsureki/tokyoTo :pharma-ritsureki/shozaiKoosu :pharma-ritsureki/saishuuKoushin :pharma-ritsureki/kikouStatus])
+    (:invariant "A KuzuriChain node's shozaiKoosu must never be negative, and any ByouinShouhin linked to it must have a shouhaiBun that is not earlier than")
+    (:meaning "Supply chain integrity constraint"))
+
+  (class :pharma-ritsureki/KoukiKiroku
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-ritsureki/DomainGovernedArtifact])
+    (:primary-key :pharma-ritsureki/entityId)
+    (:required [:pharma-ritsureki/entityId :pharma-ritsureki/kourokuShurui :pharma-ritsureki/shoukanBango :pharma-ritsureki/shinsaKesshou :pharma-ritsureki/shinsaBun :pharma-ritsureki/kesshouBun :pharma-ritsureki/shoukanSha])
+    (:invariant "Once a KoukiKiroku has a non-null kesshouBun, its shinsaKesshou and shoukanBango properties must remain immutable and cannot be modified.")
+    (:meaning "Regulatory record immutability"))
+
+  (class :pharma-ritsureki/ByouinShouhin
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-ritsureki/DomainGovernedArtifact])
+    (:primary-key :pharma-ritsureki/entityId)
+    (:required [:pharma-ritsureki/entityId :pharma-ritsureki/shouhaiBango :pharma-ritsureki/byouinMeisho :pharma-ritsureki/shouhaiKaisuu :pharma-ritsureki/shouhaiBun :pharma-ritsureki/shouhiShaMeisho :pharma-ritsureki/shouhiKakaku])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A pharmacy dispensing or prescription fulfillment record."))
+
+  (relation :pharma-ritsureki/seihinRinshouKanketsu
+    (:from :pharma-ritsureki/KampoSeihin)
+    (:to :pharma-ritsureki/RinshouKyouju)
+    (:foreign-key :pharma-ritsureki/entityId))
+
+  (relation :pharma-ritsureki/seihinKuzuriTsuizoku
+    (:from :pharma-ritsureki/KampoSeihin)
+    (:to :pharma-ritsureki/KuzuriChain)
+    (:foreign-key :pharma-ritsureki/entityId))
+
+  (relation :pharma-ritsureki/seihinKoukiKiroku
+    (:from :pharma-ritsureki/KampoSeihin)
+    (:to :pharma-ritsureki/KoukiKiroku)
+    (:foreign-key :pharma-ritsureki/entityId))
+
+  (relation :pharma-ritsureki/kuzuriShouhaiTsuzoku
+    (:from :pharma-ritsureki/KuzuriChain)
+    (:to :pharma-ritsureki/ByouinShouhin)
+    (:foreign-key :pharma-ritsureki/entityId))
+
+  (relation :pharma-ritsureki/rinshouKoukiKanketsu
+    (:from :pharma-ritsureki/RinshouKyouju)
+    (:to :pharma-ritsureki/KoukiKiroku)
+    (:foreign-key :pharma-ritsureki/entityId))
+
+  (action :pharma-ritsureki/seihin-touroku
+    (:target :pharma-ritsureki/KampoSeihin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new pharmaceutical or Kampo product into the catalog with initial regulatory metadata."))
+
+  (action :pharma-ritsureki/rinshou-kaishi
+    (:target :pharma-ritsureki/RinshouKyouju)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new clinical study record and sets its status to active with a start date."))
+
+  (action :pharma-ritsureki/kuzuri-koushin
+    (:target :pharma-ritsureki/KuzuriChain)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the inventory count and last-update timestamp for a supply chain node."))
+
+  (action :pharma-ritsureki/kouki-shinsei
+    (:target :pharma-ritsureki/KoukiKiroku)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new regulatory filing or renewal request and sets status to pending."))
+
+  (action :pharma-ritsureki/shouhai-toroku
+    (:target :pharma-ritsureki/ByouinShouhin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a pharmacy dispensation event with prescription details and cost."))
+
+)

@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-pharma-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiPharma",
+  "ontologySha256": "8b3540b920fdc698174b95908e1848308d9a2976e2f5bca1d59262ae00f4e091",
+  "ontologyMetadataSha256": "bf00fdeeeddc91141202b7da5a737a82d3cd528b0189672036149d1c0916c720",
+  "sdkTreeSha256": "8b8743a12c3c9615123f923efd58bdb9f0fe61beef027e02651f41bb03ed38ce",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6dff031116c4c2d8afafd18b55818d3f1ef046435d9a39035a4c0b8d15068ee8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "bbc786ab9aa24b296a22e8f31279d949b7ada21f7e359aebdae0fa78bc4db9e1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "71996bfc3b9a586d785aa1e50a8b343fc2b608b2f99ce846a7f64605d09eeaf9"
+    },
+    {
+      "path": "sdk/ontology/actions/koukiShinsei.ts",
+      "sha256": "487f19002a3b403ade2dbde660b8554e3b100979da03928fdf1b85a4fe4d41ad"
+    },
+    {
+      "path": "sdk/ontology/actions/kuzuriKoushin.ts",
+      "sha256": "8d91c2a22632a959596b179eec07b7002f2230ab7f0380eea0dd9eea9db6c256"
+    },
+    {
+      "path": "sdk/ontology/actions/rinshouKaishi.ts",
+      "sha256": "bfada4f64b132da43f14b4201ee0e4fc15c4992e884fc796a460d658887e00f6"
+    },
+    {
+      "path": "sdk/ontology/actions/seihinTouroku.ts",
+      "sha256": "4c864ff24fb5a88d7bba1a3273217a228f25594004a4a57c6680f424b0c70034"
+    },
+    {
+      "path": "sdk/ontology/actions/shouhaiToroku.ts",
+      "sha256": "0fc01d46fb7ce7836a86ba73f20902a088fc4e13026d640682c612f6ba8aeef8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3ca5fd292bd351f3dc73385f6c1d7330a6059ce0e4cd035df5f7908d176e80ee"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b3843619b8d304937096c8d2ca9a58ed8f29e6a046400460558e8a8b35e1f810"
+    },
+    {
+      "path": "sdk/ontology/objects/ByouinShouhin.ts",
+      "sha256": "c5047ea96fe035c8f1d1d9fb17b92d13311848ac040b454367b676e527648961"
+    },
+    {
+      "path": "sdk/ontology/objects/KampoSeihin.ts",
+      "sha256": "58930d5325423f46c654595f95b766f4d17c1e92b316b1b399193ee6fd81fdf6"
+    },
+    {
+      "path": "sdk/ontology/objects/KoukiKiroku.ts",
+      "sha256": "dc355df04566b2d92660550ecca36b045d4907137fec2846a9891154d96835fe"
+    },
+    {
+      "path": "sdk/ontology/objects/KuzuriChain.ts",
+      "sha256": "76c35e830b97c496e19350d41b2edbf0d1f914338d300fd6e8ddc26477be3362"
+    },
+    {
+      "path": "sdk/ontology/objects/RinshouKyouju.ts",
+      "sha256": "cbc4d843eb64c600db8ec8d014577ff9e28ea998e14c1cec3811c9eeea3a5886"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
