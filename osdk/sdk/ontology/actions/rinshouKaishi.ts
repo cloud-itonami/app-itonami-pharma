@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rinshouKaishi {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,41 +47,53 @@ export namespace rinshouKaishi {
       nullable: false;
       type: 'string';
     };
-    kenkyuuMeisho: {
-      displayName: 'KenkyuuMeisho';
+    kaishiBi: {
+      displayName: 'KaishiBi';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    shikenBango: {
-      displayName: 'ShikenBango';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shikenKaidan: {
-      displayName: 'ShikenKaidan';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    shikenKaishi: {
-      displayName: 'ShikenKaishi';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
-    shikenShuuryou: {
-      displayName: 'ShikenShuuryou';
+    kanjaSuugou: {
+      displayName: 'KanjaSuugou';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    shikenSoudan: {
-      displayName: 'ShikenSoudan';
-      multiplicity: false;
-      nullable: false;
       type: 'integer';
+    };
+    kenkyuuMeishou: {
+      displayName: 'KenkyuuMeishou';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    kenkyuuShurui: {
+      displayName: 'KenkyuuShurui';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    shouhinKakaku: {
+      displayName: 'ShouhinKakaku';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    shuuryouBi: {
+      displayName: 'ShuuryouBi';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,11 @@ export namespace rinshouKaishi {
   };
 
   /**
-   * Creates a new clinical study record and sets its status to active with a start date.
+   * Open a new clinical study record for efficacy or safety evaluation of a Kampo product.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +125,21 @@ export namespace rinshouKaishi {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly kenkyuuMeisho: ActionParam.PrimitiveType<'string'>;
+    readonly kaishiBi: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly shikenBango: ActionParam.PrimitiveType<'string'>;
+    readonly kanjaSuugou?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly shikenKaidan?: ActionParam.PrimitiveType<'string'> | null;
+    readonly kenkyuuMeishou: ActionParam.PrimitiveType<'string'>;
 
-    readonly shikenKaishi?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly kenkyuuShurui: ActionParam.PrimitiveType<'string'>;
 
-    readonly shikenShuuryou?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shikenSoudan: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly shouhinKakaku?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly shuuryouBi?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace rinshouKaishi {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new clinical study record and sets its status to active with a start date.
+     * Open a new clinical study record for efficacy or safety evaluation of a Kampo product.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rinshouKaishi.Params,
@@ -140,30 +164,33 @@ export namespace rinshouKaishi {
 }
 
 /**
- * Creates a new clinical study record and sets its status to active with a start date.
+ * Open a new clinical study record for efficacy or safety evaluation of a Kampo product.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} kenkyuuMeisho
- * @param {ActionParam.PrimitiveType<"string">} shikenBango
- * @param {ActionParam.PrimitiveType<"string">} [shikenKaidan]
- * @param {ActionParam.PrimitiveType<"timestamp">} [shikenKaishi]
- * @param {ActionParam.PrimitiveType<"timestamp">} [shikenShuuryou]
- * @param {ActionParam.PrimitiveType<"integer">} shikenSoudan
+ * @param {ActionParam.PrimitiveType<"timestamp">} kaishiBi
+ * @param {ActionParam.PrimitiveType<"integer">} [kanjaSuugou]
+ * @param {ActionParam.PrimitiveType<"string">} kenkyuuMeishou
+ * @param {ActionParam.PrimitiveType<"string">} kenkyuuShurui
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [shouhinKakaku]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [shuuryouBi]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rinshouKaishi extends ActionDefinition<rinshouKaishi.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rinshouKaishi';
-    description: 'Creates a new clinical study record and sets its status to active with a start date.';
+    description: 'Open a new clinical study record for efficacy or safety evaluation of a Kampo product.';
     displayName: 'Initiate Clinical Study';
     modifiedEntities: {
       RinshouKyouju: {

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KampoSeihin } from './KampoSeihin.js';
-import type { KoukiKiroku } from './KoukiKiroku.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,34 @@ import type {
 
 export namespace RinshouKyouju {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'kenkyuuMeisho'
-    | 'shikenBango'
-    | 'shikenKaidan'
-    | 'shikenKaishi'
-    | 'shikenShuuryou'
-    | 'shikenSoudan'
+    | 'kaishiBi'
+    | 'kanjaSuugou'
+    | 'kenkyuuMeishou'
+    | 'kenkyuuShurui'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'shouhinKakaku'
+    | 'shuuryouBi'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly koukiRecords: KoukiKiroku.ObjectSet;
-    readonly seihinRecord: $SingleLinkAccessor<KampoSeihin>;
+    readonly seihin: $SingleLinkAccessor<KampoSeihin>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +78,51 @@ export namespace RinshouKyouju {
     /**
      *   property status: active
      *
-     *   display name: 'KenkyuuMeisho'
+     *   display name: 'KaishiBi'
      */
-    readonly kenkyuuMeisho: $PropType['string'] | undefined;
+    readonly kaishiBi: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShikenBango'
+     *   display name: 'KanjaSuugou'
      */
-    readonly shikenBango: $PropType['string'] | undefined;
+    readonly kanjaSuugou: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShikenKaidan'
+     *   display name: 'KenkyuuMeishou'
      */
-    readonly shikenKaidan: $PropType['string'] | undefined;
+    readonly kenkyuuMeishou: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShikenKaishi'
+     *   display name: 'KenkyuuShurui'
      */
-    readonly shikenKaishi: $PropType['timestamp'] | undefined;
+    readonly kenkyuuShurui: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShikenShuuryou'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shikenShuuryou: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShikenSoudan'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shikenSoudan: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShouhinKakaku'
+     */
+    readonly shouhinKakaku: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShuuryouBi'
+     */
+    readonly shuuryouBi: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +165,7 @@ export interface RinshouKyouju extends $ObjectTypeDefinition {
     strictProps: RinshouKyouju.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RinshouKyouju';
-    description: 'A clinical trial or research study associated with pharmaceutical products.';
+    description: 'A clinical study or trial record associated with Kampo product efficacy and safety evaluation.';
     displayName: 'Clinical Study';
     icon: {
       type: 'blueprint';
@@ -155,19 +174,24 @@ export interface RinshouKyouju extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      koukiRecords: $ObjectMetadata.Link<KoukiKiroku, true>;
-      seihinRecord: $ObjectMetadata.Link<KampoSeihin, false>;
+      seihin: $ObjectMetadata.Link<KampoSeihin, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +225,51 @@ export interface RinshouKyouju extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KenkyuuMeisho'
+       *   display name: 'KaishiBi'
        */
-      kenkyuuMeisho: $PropertyDef<'string', 'nullable', 'single'>;
+      kaishiBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShikenBango'
+       *   display name: 'KanjaSuugou'
        */
-      shikenBango: $PropertyDef<'string', 'nullable', 'single'>;
+      kanjaSuugou: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShikenKaidan'
+       *   display name: 'KenkyuuMeishou'
        */
-      shikenKaidan: $PropertyDef<'string', 'nullable', 'single'>;
+      kenkyuuMeishou: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShikenKaishi'
+       *   display name: 'KenkyuuShurui'
        */
-      shikenKaishi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      kenkyuuShurui: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShikenShuuryou'
+       *   display name: 'OntologyVerificationState'
        */
-      shikenShuuryou: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShikenSoudan'
+       *   display name: 'RepositoryAnchorId'
        */
-      shikenSoudan: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShouhinKakaku'
+       */
+      shouhinKakaku: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShuuryouBi'
+       */
+      shuuryouBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

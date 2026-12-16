@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace kuzuriKoushin {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chainMeisho: {
-      displayName: 'ChainMeisho';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    chainShurui: {
-      displayName: 'ChainShurui';
+    chainMeishou: {
+      displayName: 'ChainMeishou';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,29 +53,47 @@ export namespace kuzuriKoushin {
       nullable: false;
       type: 'string';
     };
-    kikouStatus: {
-      displayName: 'KikouStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    saishuuKoushin: {
-      displayName: 'SaishuuKoushin';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    shozaiKoosu: {
-      displayName: 'ShozaiKoosu';
+    kankatsuKikan: {
+      displayName: 'KankatsuKikan';
       multiplicity: false;
       nullable: true;
       type: 'integer';
     };
-    tokyoTo: {
-      displayName: 'TokyoTo';
+    keizaiBi: {
+      displayName: 'KeizaiBi';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    shouhinKakaku: {
+      displayName: 'ShouhinKakaku';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    shouhinSuugou: {
+      displayName: 'ShouhinSuugou';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    unsouKikan: {
+      displayName: 'UnsouKikan';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +110,12 @@ export namespace kuzuriKoushin {
   };
 
   /**
-   * Updates the inventory count and last-update timestamp for a supply chain node.
+   * Update the status or parameters of an existing distribution chain record.
    */
   export interface Params {
-    readonly chainMeisho: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly chainShurui: ActionParam.PrimitiveType<'string'>;
+    readonly chainMeishou: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +127,19 @@ export namespace kuzuriKoushin {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly kikouStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly kankatsuKikan?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly saishuuKoushin?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly keizaiBi: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly shozaiKoosu?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tokyoTo: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly shouhinKakaku?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly shouhinSuugou: ActionParam.PrimitiveType<'integer'>;
+
+    readonly unsouKikan?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace kuzuriKoushin {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the inventory count and last-update timestamp for a supply chain node.
+     * Update the status or parameters of an existing distribution chain record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: kuzuriKoushin.Params,
@@ -140,31 +164,34 @@ export namespace kuzuriKoushin {
 }
 
 /**
- * Updates the inventory count and last-update timestamp for a supply chain node.
+ * Update the status or parameters of an existing distribution chain record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} chainMeisho
- * @param {ActionParam.PrimitiveType<"string">} chainShurui
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} chainMeishou
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [kikouStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} [saishuuKoushin]
- * @param {ActionParam.PrimitiveType<"integer">} [shozaiKoosu]
- * @param {ActionParam.PrimitiveType<"string">} tokyoTo
+ * @param {ActionParam.PrimitiveType<"integer">} [kankatsuKikan]
+ * @param {ActionParam.PrimitiveType<"timestamp">} keizaiBi
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [shouhinKakaku]
+ * @param {ActionParam.PrimitiveType<"integer">} shouhinSuugou
+ * @param {ActionParam.PrimitiveType<"integer">} [unsouKikan]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface kuzuriKoushin extends ActionDefinition<kuzuriKoushin.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'kuzuriKoushin';
-    description: 'Updates the inventory count and last-update timestamp for a supply chain node.';
-    displayName: 'Update Supply Chain Inventory';
+    description: 'Update the status or parameters of an existing distribution chain record.';
+    displayName: 'Update Distribution Chain';
     modifiedEntities: {
       KuzuriChain: {
         created: true;

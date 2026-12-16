@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace shouhaiToroku {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    byouinMeisho: {
-      displayName: 'ByouinMeisho';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,35 +47,53 @@ export namespace shouhaiToroku {
       nullable: false;
       type: 'string';
     };
-    shouhaiBango: {
-      displayName: 'ShouhaiBango';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    shouhaiBangou: {
+      displayName: 'ShouhaiBangou';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    shouhaiBun: {
-      displayName: 'ShouhaiBun';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    shouhaiKaisuu: {
-      displayName: 'ShouhaiKaisuu';
+    shouhaiBi: {
+      displayName: 'ShouhaiBi';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
-    shouhiKakaku: {
-      displayName: 'ShouhiKakaku';
+    shouhaiKakaku: {
+      displayName: 'ShouhaiKakaku';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    shouhiShaMeisho: {
-      displayName: 'ShouhiShaMeisho';
+    shouhaiKikan: {
+      displayName: 'ShouhaiKikan';
       multiplicity: false;
       nullable: true;
+      type: 'integer';
+    };
+    shouhaiRui: {
+      displayName: 'ShouhaiRui';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
+    };
+    shouhaiSuugou: {
+      displayName: 'ShouhaiSuugou';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,10 @@ export namespace shouhaiToroku {
   };
 
   /**
-   * Logs a pharmacy dispensation event with prescription details and cost.
+   * Create a regulatory recall registration for a Kampo product requiring market withdrawal.
    */
   export interface Params {
-    readonly byouinMeisho: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +125,21 @@ export namespace shouhaiToroku {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly shouhaiBango: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shouhaiBun?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shouhaiKaisuu: ActionParam.PrimitiveType<'integer'>;
+    readonly shouhaiBangou: ActionParam.PrimitiveType<'string'>;
 
-    readonly shouhiKakaku?: ActionParam.PrimitiveType<'double'> | null;
+    readonly shouhaiBi: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly shouhiShaMeisho?: ActionParam.PrimitiveType<'string'> | null;
+    readonly shouhaiKakaku?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly shouhaiKikan?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly shouhaiRui: ActionParam.PrimitiveType<'string'>;
+
+    readonly shouhaiSuugou?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace shouhaiToroku {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a pharmacy dispensation event with prescription details and cost.
+     * Create a regulatory recall registration for a Kampo product requiring market withdrawal.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: shouhaiToroku.Params,
@@ -140,33 +164,36 @@ export namespace shouhaiToroku {
 }
 
 /**
- * Logs a pharmacy dispensation event with prescription details and cost.
+ * Create a regulatory recall registration for a Kampo product requiring market withdrawal.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} byouinMeisho
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} shouhaiBango
- * @param {ActionParam.PrimitiveType<"timestamp">} [shouhaiBun]
- * @param {ActionParam.PrimitiveType<"integer">} shouhaiKaisuu
- * @param {ActionParam.PrimitiveType<"double">} [shouhiKakaku]
- * @param {ActionParam.PrimitiveType<"string">} [shouhiShaMeisho]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} shouhaiBangou
+ * @param {ActionParam.PrimitiveType<"timestamp">} shouhaiBi
+ * @param {ActionParam.PrimitiveType<"double">} [shouhaiKakaku]
+ * @param {ActionParam.PrimitiveType<"integer">} [shouhaiKikan]
+ * @param {ActionParam.PrimitiveType<"string">} shouhaiRui
+ * @param {ActionParam.PrimitiveType<"integer">} [shouhaiSuugou]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface shouhaiToroku extends ActionDefinition<shouhaiToroku.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'shouhaiToroku';
-    description: 'Logs a pharmacy dispensation event with prescription details and cost.';
-    displayName: 'Record Dispensation';
+    description: 'Create a regulatory recall registration for a Kampo product requiring market withdrawal.';
+    displayName: 'Register Recall';
     modifiedEntities: {
-      ByouinShouhin: {
+      ShouhaiToroku: {
         created: true;
         modified: false;
       };

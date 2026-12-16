@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KuzuriChain } from './KuzuriChain.js';
+import type { KampoSeihin } from './KampoSeihin.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,34 @@ import type {
 
 export namespace ByouinShouhin {
   export type PropertyKeys =
-    | 'byouinMeisho'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'shouhaiBango'
-    | 'shouhaiBun'
-    | 'shouhaiKaisuu'
-    | 'shouhiKakaku'
-    | 'shouhiShaMeisho'
+    | 'kikakuKakaku'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'saishuuHoujuuBi'
+    | 'shouhinCode'
+    | 'shousouKaisuu'
+    | 'tankaiKikaku'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'zaikoSuugou';
 
   export interface Links {
-    readonly chainNode: $SingleLinkAccessor<KuzuriChain>;
+    readonly seihin: KampoSeihin.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ByouinMeisho'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly byouinMeisho: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +78,45 @@ export namespace ByouinShouhin {
     /**
      *   property status: active
      *
-     *   display name: 'ShouhaiBango'
+     *   display name: 'KikakuKakaku'
      */
-    readonly shouhaiBango: $PropType['string'] | undefined;
+    readonly kikakuKakaku: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShouhaiBun'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shouhaiBun: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShouhaiKaisuu'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shouhaiKaisuu: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShouhiKakaku'
+     *   display name: 'SaishuuHoujuuBi'
      */
-    readonly shouhiKakaku: $PropType['double'] | undefined;
+    readonly saishuuHoujuuBi: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShouhiShaMeisho'
+     *   display name: 'ShouhinCode'
      */
-    readonly shouhiShaMeisho: $PropType['string'] | undefined;
+    readonly shouhinCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShousouKaisuu'
+     */
+    readonly shousouKaisuu: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TankaiKikaku'
+     */
+    readonly tankaiKikaku: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +129,12 @@ export namespace ByouinShouhin {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ZaikoSuugou'
+     */
+    readonly zaikoSuugou: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,8 +165,8 @@ export interface ByouinShouhin extends $ObjectTypeDefinition {
     strictProps: ByouinShouhin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ByouinShouhin';
-    description: 'A pharmacy dispensing or prescription fulfillment record.';
-    displayName: 'Pharmacy Dispensation';
+    description: 'A pharmaceutical supply item tracked within a hospital or clinic pharmacy inventory system.';
+    displayName: 'Hospital Supply Item';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +174,13 @@ export interface ByouinShouhin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chainNode: $ObjectMetadata.Link<KuzuriChain, false>;
+      seihin: $ObjectMetadata.Link<KampoSeihin, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,9 @@ export interface ByouinShouhin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ByouinMeisho'
+       *   display name: 'CanonicalTargetId'
        */
-      byouinMeisho: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +225,45 @@ export interface ByouinShouhin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ShouhaiBango'
+       *   display name: 'KikakuKakaku'
        */
-      shouhaiBango: $PropertyDef<'string', 'nullable', 'single'>;
+      kikakuKakaku: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShouhaiBun'
+       *   display name: 'OntologyVerificationState'
        */
-      shouhaiBun: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShouhaiKaisuu'
+       *   display name: 'RepositoryAnchorId'
        */
-      shouhaiKaisuu: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShouhiKakaku'
+       *   display name: 'SaishuuHoujuuBi'
        */
-      shouhiKakaku: $PropertyDef<'double', 'nullable', 'single'>;
+      saishuuHoujuuBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShouhiShaMeisho'
+       *   display name: 'ShouhinCode'
        */
-      shouhiShaMeisho: $PropertyDef<'string', 'nullable', 'single'>;
+      shouhinCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShousouKaisuu'
+       */
+      shousouKaisuu: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TankaiKikaku'
+       */
+      tankaiKikaku: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +276,12 @@ export interface ByouinShouhin extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ZaikoSuugou'
+       */
+      zaikoSuugou: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ByouinShouhin';
     status: 'ACTIVE';

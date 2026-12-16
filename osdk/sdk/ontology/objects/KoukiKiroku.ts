@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KampoSeihin } from './KampoSeihin.js';
-import type { RinshouKyouju } from './RinshouKyouju.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,34 @@ import type {
 
 export namespace KoukiKiroku {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'kesshouBun'
-    | 'kourokuShurui'
-    | 'shinsaBun'
-    | 'shinsaKesshou'
-    | 'shoukanBango'
-    | 'shoukanSha'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'shinsaKekka'
+    | 'shinseiBangou'
+    | 'shinseiBi'
+    | 'shinseiBunrui'
+    | 'shouhinBi'
+    | 'shouhinKikan'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly kenkyuuRecord: $SingleLinkAccessor<RinshouKyouju>;
-    readonly seihinRecord: $SingleLinkAccessor<KampoSeihin>;
+    readonly seihin: $SingleLinkAccessor<KampoSeihin>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +78,51 @@ export namespace KoukiKiroku {
     /**
      *   property status: active
      *
-     *   display name: 'KesshouBun'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kesshouBun: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KourokuShurui'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly kourokuShurui: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinsaBun'
+     *   display name: 'ShinsaKekka'
      */
-    readonly shinsaBun: $PropType['timestamp'] | undefined;
+    readonly shinsaKekka: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinsaKesshou'
+     *   display name: 'ShinseiBangou'
      */
-    readonly shinsaKesshou: $PropType['string'] | undefined;
+    readonly shinseiBangou: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShoukanBango'
+     *   display name: 'ShinseiBi'
      */
-    readonly shoukanBango: $PropType['string'] | undefined;
+    readonly shinseiBi: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShoukanSha'
+     *   display name: 'ShinseiBunrui'
      */
-    readonly shoukanSha: $PropType['string'] | undefined;
+    readonly shinseiBunrui: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShouhinBi'
+     */
+    readonly shouhinBi: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShouhinKikan'
+     */
+    readonly shouhinKikan: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +165,8 @@ export interface KoukiKiroku extends $ObjectTypeDefinition {
     strictProps: KoukiKiroku.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KoukiKiroku';
-    description: 'A regulatory filing, inspection, or compliance record for pharmaceutical products.';
-    displayName: 'Regulatory Record';
+    description: 'A regulatory approval or renewal record filed with PMDA for a Kampo product.';
+    displayName: 'Regulatory Approval Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +174,24 @@ export interface KoukiKiroku extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      kenkyuuRecord: $ObjectMetadata.Link<RinshouKyouju, false>;
-      seihinRecord: $ObjectMetadata.Link<KampoSeihin, false>;
+      seihin: $ObjectMetadata.Link<KampoSeihin, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +225,51 @@ export interface KoukiKiroku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KesshouBun'
+       *   display name: 'OntologyVerificationState'
        */
-      kesshouBun: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KourokuShurui'
+       *   display name: 'RepositoryAnchorId'
        */
-      kourokuShurui: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinsaBun'
+       *   display name: 'ShinsaKekka'
        */
-      shinsaBun: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      shinsaKekka: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinsaKesshou'
+       *   display name: 'ShinseiBangou'
        */
-      shinsaKesshou: $PropertyDef<'string', 'nullable', 'single'>;
+      shinseiBangou: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShoukanBango'
+       *   display name: 'ShinseiBi'
        */
-      shoukanBango: $PropertyDef<'string', 'nullable', 'single'>;
+      shinseiBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShoukanSha'
+       *   display name: 'ShinseiBunrui'
        */
-      shoukanSha: $PropertyDef<'string', 'nullable', 'single'>;
+      shinseiBunrui: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShouhinBi'
+       */
+      shouhinBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShouhinKikan'
+       */
+      shouhinKikan: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

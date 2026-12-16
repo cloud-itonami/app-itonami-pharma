@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace koukiShinsei {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,41 +47,53 @@ export namespace koukiShinsei {
       nullable: false;
       type: 'string';
     };
-    kesshouBun: {
-      displayName: 'KesshouBun';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    shinsaKekka: {
+      displayName: 'ShinsaKekka';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    shinseiBangou: {
+      displayName: 'ShinseiBangou';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    shinseiBi: {
+      displayName: 'ShinseiBi';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    shinseiBunrui: {
+      displayName: 'ShinseiBunrui';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    shouhinBi: {
+      displayName: 'ShouhinBi';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    kourokuShurui: {
-      displayName: 'KourokuShurui';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shinsaBun: {
-      displayName: 'ShinsaBun';
+    shouhinKikan: {
+      displayName: 'ShouhinKikan';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    shinsaKesshou: {
-      displayName: 'ShinsaKesshou';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shoukanBango: {
-      displayName: 'ShoukanBango';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shoukanSha: {
-      displayName: 'ShoukanSha';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,11 @@ export namespace koukiShinsei {
   };
 
   /**
-   * Submits a new regulatory filing or renewal request and sets status to pending.
+   * Submit a regulatory approval or renewal application for a Kampo product to PMDA.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +125,21 @@ export namespace koukiShinsei {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly kesshouBun?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly kourokuShurui: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shinsaBun?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly shinsaKekka?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shinsaKesshou: ActionParam.PrimitiveType<'string'>;
+    readonly shinseiBangou: ActionParam.PrimitiveType<'string'>;
 
-    readonly shoukanBango: ActionParam.PrimitiveType<'string'>;
+    readonly shinseiBi: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly shoukanSha?: ActionParam.PrimitiveType<'string'> | null;
+    readonly shinseiBunrui: ActionParam.PrimitiveType<'string'>;
+
+    readonly shouhinBi?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly shouhinKikan?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace koukiShinsei {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a new regulatory filing or renewal request and sets status to pending.
+     * Submit a regulatory approval or renewal application for a Kampo product to PMDA.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: koukiShinsei.Params,
@@ -140,31 +164,34 @@ export namespace koukiShinsei {
 }
 
 /**
- * Submits a new regulatory filing or renewal request and sets status to pending.
+ * Submit a regulatory approval or renewal application for a Kampo product to PMDA.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [kesshouBun]
- * @param {ActionParam.PrimitiveType<"string">} kourokuShurui
- * @param {ActionParam.PrimitiveType<"timestamp">} [shinsaBun]
- * @param {ActionParam.PrimitiveType<"string">} shinsaKesshou
- * @param {ActionParam.PrimitiveType<"string">} shoukanBango
- * @param {ActionParam.PrimitiveType<"string">} [shoukanSha]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [shinsaKekka]
+ * @param {ActionParam.PrimitiveType<"string">} shinseiBangou
+ * @param {ActionParam.PrimitiveType<"timestamp">} shinseiBi
+ * @param {ActionParam.PrimitiveType<"string">} shinseiBunrui
+ * @param {ActionParam.PrimitiveType<"timestamp">} [shouhinBi]
+ * @param {ActionParam.PrimitiveType<"integer">} [shouhinKikan]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface koukiShinsei extends ActionDefinition<koukiShinsei.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'koukiShinsei';
-    description: 'Submits a new regulatory filing or renewal request and sets status to pending.';
-    displayName: 'Submit Regulatory Filing';
+    description: 'Submit a regulatory approval or renewal application for a Kampo product to PMDA.';
+    displayName: 'File Approval Application';
     modifiedEntities: {
       KoukiKiroku: {
         created: true;
