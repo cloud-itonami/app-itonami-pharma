@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-pharma under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,109 @@ export const objKampoSeihin = defineObject({
   apiName: "KampoSeihin",
   displayName: "Kampo Product",
   pluralDisplayName: "Kampo Products",
-  description: "A traditional Japanese herbal medicine (Kampo) or pharmaceutical product managed in the Itonami catalog.",
+  description: "A registered traditional Japanese medicine (Kampo) product with regulatory classification and formulation details.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    seihinMeisho: str(),
-    romajiMeisho: str(),
-    zaikeiBango: str(),
-    seisakuKaisha: str(),
-    katsuyaku: bool(),
-    shoutouhi: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    seihinMeishou: str(),
+    kampoRui: str(),
+    zaiKenSuugou: str(),
+    tourokuBi: ts(),
+    shouhiKakaku: dbl(),
+    kikaku: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objByouinShouhin = defineObject({
+  apiName: "ByouinShouhin",
+  displayName: "Hospital Supply Item",
+  pluralDisplayName: "Hospital Supply Items",
+  description: "A pharmaceutical supply item tracked within a hospital or clinic pharmacy inventory system.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    shouhinCode: str(),
+    zaikoSuugou: int(),
+    saishuuHoujuuBi: ts(),
+    shousouKaisuu: int(),
+    tankaiKikaku: str(),
+    kikakuKakaku: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKoukiKiroku = defineObject({
+  apiName: "KoukiKiroku",
+  displayName: "Regulatory Approval Record",
+  pluralDisplayName: "Regulatory Approval Records",
+  description: "A regulatory approval or renewal record filed with PMDA for a Kampo product.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    shinseiBangou: str(),
+    shinseiBunrui: str(),
+    shinseiBi: ts(),
+    shouhinBi: ts(),
+    shouhinKikan: int(),
+    shinsaKekka: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKuzuriChain = defineObject({
+  apiName: "KuzuriChain",
+  displayName: "Distribution Chain",
+  pluralDisplayName: "Distribution Chains",
+  description: "A supply-chain distribution chain tracking movement of Kampo products from manufacturer to dispensing point.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    chainMeishou: str(),
+    keizaiBi: ts(),
+    shouhinSuugou: int(),
+    shouhinKakaku: dbl(),
+    unsouKikan: int(),
+    kankatsuKikan: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,228 +240,249 @@ export const objRinshouKyouju = defineObject({
   apiName: "RinshouKyouju",
   displayName: "Clinical Study",
   pluralDisplayName: "Clinical Studys",
-  description: "A clinical trial or research study associated with pharmaceutical products.",
+  description: "A clinical study or trial record associated with Kampo product efficacy and safety evaluation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    kenkyuuMeisho: str(),
-    shikenBango: str(),
-    shikenSoudan: int(),
-    shikenKaidan: str(),
-    shikenKaishi: ts(),
-    shikenShuuryou: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    kenkyuuMeishou: str(),
+    kenkyuuShurui: str(),
+    kaishiBi: ts(),
+    shuuryouBi: ts(),
+    kanjaSuugou: int(),
+    shouhinKakaku: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKuzuriChain = defineObject({
-  apiName: "KuzuriChain",
-  displayName: "Supply Chain Node",
-  pluralDisplayName: "Supply Chain Nodes",
-  description: "A distribution or supply chain node tracking pharmaceutical logistics.",
+export const objShouhaiToroku = defineObject({
+  apiName: "ShouhaiToroku",
+  displayName: "Recall Registration",
+  pluralDisplayName: "Recall Registrations",
+  description: "A regulatory recall registration record for a Kampo product requiring market withdrawal or corrective action.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    chainMeisho: str(),
-    chainShurui: str(),
-    tokyoTo: str(),
-    shozaiKoosu: int(),
-    saishuuKoushin: ts(),
-    kikouStatus: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    shouhaiBangou: str(),
+    shouhaiRui: str(),
+    shouhaiBi: ts(),
+    shouhaiKikan: int(),
+    shouhaiSuugou: int(),
+    shouhaiKakaku: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKoukiKiroku = defineObject({
-  apiName: "KoukiKiroku",
-  displayName: "Regulatory Record",
-  pluralDisplayName: "Regulatory Records",
-  description: "A regulatory filing, inspection, or compliance record for pharmaceutical products.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    kourokuShurui: str(),
-    shoukanBango: str(),
-    shinsaKesshou: str(),
-    shinsaBun: ts(),
-    kesshouBun: ts(),
-    shoukanSha: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objByouinShouhin = defineObject({
-  apiName: "ByouinShouhin",
-  displayName: "Pharmacy Dispensation",
-  pluralDisplayName: "Pharmacy Dispensations",
-  description: "A pharmacy dispensing or prescription fulfillment record.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    shouhaiBango: str(),
-    byouinMeisho: str(),
-    shouhaiKaisuu: int(),
-    shouhaiBun: ts(),
-    shouhiShaMeisho: str(),
-    shouhiKakaku: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkSeihinRinshouKanketsu = defineLink({
-  apiName: "seihinRinshouKanketsu",
+export const linkSeihinKouki = defineLink({
+  apiName: "seihinKouki",
   one: {
     object: objKampoSeihin,
     metadata: {
-      apiName: "kenkyuuRecords",
-      displayName: "kenkyuuRecords",
-      pluralDisplayName: "kenkyuuRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objRinshouKyouju,
-    metadata: {
-      apiName: "seihinRecord",
-      displayName: "seihinRecord",
-      pluralDisplayName: "seihinRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSeihinKuzuriTsuizoku = defineLink({
-  apiName: "seihinKuzuriTsuizoku",
-  one: {
-    object: objKampoSeihin,
-    metadata: {
-      apiName: "chainNodes",
-      displayName: "chainNodes",
-      pluralDisplayName: "chainNodes",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKuzuriChain,
-    metadata: {
-      apiName: "seihinRecord",
-      displayName: "seihinRecord",
-      pluralDisplayName: "seihinRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSeihinKoukiKiroku = defineLink({
-  apiName: "seihinKoukiKiroku",
-  one: {
-    object: objKampoSeihin,
-    metadata: {
-      apiName: "koukiRecords",
-      displayName: "koukiRecords",
-      pluralDisplayName: "koukiRecords",
+      apiName: "koukiKiroku",
+      displayName: "koukiKiroku",
+      pluralDisplayName: "koukiKiroku",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKoukiKiroku,
     metadata: {
-      apiName: "seihinRecord",
-      displayName: "seihinRecord",
-      pluralDisplayName: "seihinRecord",
+      apiName: "seihin",
+      displayName: "seihin",
+      pluralDisplayName: "seihin",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkKuzuriShouhaiTsuzoku = defineLink({
-  apiName: "kuzuriShouhaiTsuzoku",
+export const linkSeihinKuzuri = defineLink({
+  apiName: "seihinKuzuri",
   one: {
-    object: objKuzuriChain,
+    object: objKampoSeihin,
     metadata: {
-      apiName: "shouhinRecords",
-      displayName: "shouhinRecords",
-      pluralDisplayName: "shouhinRecords",
+      apiName: "kuzuriChain",
+      displayName: "kuzuriChain",
+      pluralDisplayName: "kuzuriChain",
       visibility: "NORMAL",
     },
   },
   toMany: {
+    object: objKuzuriChain,
+    metadata: {
+      apiName: "seihin",
+      displayName: "seihin",
+      pluralDisplayName: "seihin",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSeihinRinshou = defineLink({
+  apiName: "seihinRinshou",
+  one: {
+    object: objKampoSeihin,
+    metadata: {
+      apiName: "rinshouKyouju",
+      displayName: "rinshouKyouju",
+      pluralDisplayName: "rinshouKyouju",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRinshouKyouju,
+    metadata: {
+      apiName: "seihin",
+      displayName: "seihin",
+      pluralDisplayName: "seihin",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkByouinShouhinSeihin = defineLink({
+  apiName: "byouinShouhinSeihin",
+  one: {
     object: objByouinShouhin,
     metadata: {
-      apiName: "chainNode",
-      displayName: "chainNode",
-      pluralDisplayName: "chainNode",
+      apiName: "seihin",
+      displayName: "seihin",
+      pluralDisplayName: "seihin",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKampoSeihin,
+    metadata: {
+      apiName: "byouinShouhin",
+      displayName: "byouinShouhin",
+      pluralDisplayName: "byouinShouhin",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRinshouKoukiKanketsu = defineLink({
-  apiName: "rinshouKoukiKanketsu",
+export const linkSeihinShouhai = defineLink({
+  apiName: "seihinShouhai",
   one: {
-    object: objRinshouKyouju,
+    object: objKampoSeihin,
     metadata: {
-      apiName: "koukiRecords",
-      displayName: "koukiRecords",
-      pluralDisplayName: "koukiRecords",
+      apiName: "shouhaiToroku",
+      displayName: "shouhaiToroku",
+      pluralDisplayName: "shouhaiToroku",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKoukiKiroku,
+    object: objShouhaiToroku,
     metadata: {
-      apiName: "kenkyuuRecord",
-      displayName: "kenkyuuRecord",
-      pluralDisplayName: "kenkyuuRecord",
+      apiName: "seihin",
+      displayName: "seihin",
+      pluralDisplayName: "seihin",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "pharmaKampoKanriToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "pharmaKampoKanriGovernedRecords",
+      displayName: "pharmaKampoKanriGovernedRecords",
+      pluralDisplayName: "pharmaKampoKanriGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKampoSeihin,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "pharmaKampoKanriToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "pharmaKampoKanriDomainItems",
+      displayName: "pharmaKampoKanriDomainItems",
+      pluralDisplayName: "pharmaKampoKanriDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKampoSeihin,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionSeihinTouroku = defineCreateObjectAction({
   objectType: objKampoSeihin,
   apiName: "seihin-touroku",
-  displayName: "Register Product",
-  description: "Registers a new pharmaceutical or Kampo product into the catalog with initial regulatory metadata.",
+  displayName: "Register Kampo Product",
+  description: "Create a new Kampo product registration record with initial regulatory classification and formulation details.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    seihinMeisho: reqStr(),
-    romajiMeisho: reqStr(),
-    zaikeiBango: reqStr(),
+    seihinMeishou: reqStr(),
+    kampoRui: reqStr(),
+    zaiKenSuugou: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionKoukiShinsei = defineCreateObjectAction({
+  objectType: objKoukiKiroku,
+  apiName: "kouki-shinsei",
+  displayName: "File Approval Application",
+  description: "Submit a regulatory approval or renewal application for a Kampo product to PMDA.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    shinseiBangou: reqStr(),
+    shinseiBunrui: reqStr(),
+    shinseiBi: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -343,13 +495,32 @@ export const actionRinshouKaishi = defineCreateObjectAction({
   objectType: objRinshouKyouju,
   apiName: "rinshou-kaishi",
   displayName: "Initiate Clinical Study",
-  description: "Creates a new clinical study record and sets its status to active with a start date.",
+  description: "Open a new clinical study record for efficacy or safety evaluation of a Kampo product.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    kenkyuuMeisho: reqStr(),
-    shikenBango: reqStr(),
-    shikenSoudan: reqInt(),
+    kenkyuuMeishou: reqStr(),
+    kenkyuuShurui: reqStr(),
+    kaishiBi: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionShouhaiToroku = defineCreateObjectAction({
+  objectType: objShouhaiToroku,
+  apiName: "shouhai-toroku",
+  displayName: "Register Recall",
+  description: "Create a regulatory recall registration for a Kampo product requiring market withdrawal.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    shouhaiBangou: reqStr(),
+    shouhaiRui: reqStr(),
+    shouhaiBi: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,14 +532,14 @@ export const actionRinshouKaishi = defineCreateObjectAction({
 export const actionKuzuriKoushin = defineCreateObjectAction({
   objectType: objKuzuriChain,
   apiName: "kuzuri-koushin",
-  displayName: "Update Supply Chain Inventory",
-  description: "Updates the inventory count and last-update timestamp for a supply chain node.",
+  displayName: "Update Distribution Chain",
+  description: "Update the status or parameters of an existing distribution chain record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    chainMeisho: reqStr(),
-    chainShurui: reqStr(),
-    tokyoTo: reqStr(),
+    chainMeishou: reqStr(),
+    keizaiBi: reqTs(),
+    shouhinSuugou: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,36 +548,17 @@ export const actionKuzuriKoushin = defineCreateObjectAction({
   },
 });
 
-export const actionKoukiShinsei = defineCreateObjectAction({
-  objectType: objKoukiKiroku,
-  apiName: "kouki-shinsei",
-  displayName: "Submit Regulatory Filing",
-  description: "Submits a new regulatory filing or renewal request and sets status to pending.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    kourokuShurui: reqStr(),
-    shoukanBango: reqStr(),
-    shinsaKesshou: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionShouhaiToroku = defineCreateObjectAction({
+export const actionByouinShouhinHoujuu = defineCreateObjectAction({
   objectType: objByouinShouhin,
-  apiName: "shouhai-toroku",
-  displayName: "Record Dispensation",
-  description: "Logs a pharmacy dispensation event with prescription details and cost.",
+  apiName: "byouin-shouhin-houjuu",
+  displayName: "Replenish Hospital Supply",
+  description: "Record a replenishment event for a hospital pharmacy supply item.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    shouhaiBango: reqStr(),
-    byouinMeisho: reqStr(),
-    shouhaiKaisuu: reqInt(),
+    shouhinCode: reqStr(),
+    zaikoSuugou: reqInt(),
+    saishuuHoujuuBi: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

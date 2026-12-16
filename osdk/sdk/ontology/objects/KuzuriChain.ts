@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KampoSeihin } from './KampoSeihin.js';
-import type { ByouinShouhin } from './ByouinShouhin.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +17,40 @@ import type {
 
 export namespace KuzuriChain {
   export type PropertyKeys =
-    | 'chainMeisho'
-    | 'chainShurui'
+    | 'canonicalTargetId'
+    | 'chainMeishou'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'kikouStatus'
-    | 'saishuuKoushin'
-    | 'shozaiKoosu'
-    | 'tokyoTo'
+    | 'kankatsuKikan'
+    | 'keizaiBi'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'shouhinKakaku'
+    | 'shouhinSuugou'
+    | 'unsouKikan'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly seihinRecord: $SingleLinkAccessor<KampoSeihin>;
-    readonly shouhinRecords: ByouinShouhin.ObjectSet;
+    readonly seihin: $SingleLinkAccessor<KampoSeihin>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChainMeisho'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chainMeisho: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChainShurui'
+     *   display name: 'ChainMeishou'
      */
-    readonly chainShurui: $PropType['string'] | undefined;
+    readonly chainMeishou: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +84,45 @@ export namespace KuzuriChain {
     /**
      *   property status: active
      *
-     *   display name: 'KikouStatus'
+     *   display name: 'KankatsuKikan'
      */
-    readonly kikouStatus: $PropType['boolean'] | undefined;
+    readonly kankatsuKikan: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SaishuuKoushin'
+     *   display name: 'KeizaiBi'
      */
-    readonly saishuuKoushin: $PropType['timestamp'] | undefined;
+    readonly keizaiBi: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShozaiKoosu'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shozaiKoosu: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokyoTo'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tokyoTo: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShouhinKakaku'
+     */
+    readonly shouhinKakaku: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShouhinSuugou'
+     */
+    readonly shouhinSuugou: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnsouKikan'
+     */
+    readonly unsouKikan: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +165,8 @@ export interface KuzuriChain extends $ObjectTypeDefinition {
     strictProps: KuzuriChain.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KuzuriChain';
-    description: 'A distribution or supply chain node tracking pharmaceutical logistics.';
-    displayName: 'Supply Chain Node';
+    description: 'A supply-chain distribution chain tracking movement of Kampo products from manufacturer to dispensing point.';
+    displayName: 'Distribution Chain';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +174,13 @@ export interface KuzuriChain extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      seihinRecord: $ObjectMetadata.Link<KampoSeihin, false>;
-      shouhinRecords: $ObjectMetadata.Link<ByouinShouhin, true>;
+      seihin: $ObjectMetadata.Link<KampoSeihin, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +189,15 @@ export interface KuzuriChain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChainMeisho'
+       *   display name: 'CanonicalTargetId'
        */
-      chainMeisho: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChainShurui'
+       *   display name: 'ChainMeishou'
        */
-      chainShurui: $PropertyDef<'string', 'nullable', 'single'>;
+      chainMeishou: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +231,45 @@ export interface KuzuriChain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KikouStatus'
+       *   display name: 'KankatsuKikan'
        */
-      kikouStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      kankatsuKikan: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SaishuuKoushin'
+       *   display name: 'KeizaiBi'
        */
-      saishuuKoushin: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      keizaiBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShozaiKoosu'
+       *   display name: 'OntologyVerificationState'
        */
-      shozaiKoosu: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokyoTo'
+       *   display name: 'RepositoryAnchorId'
        */
-      tokyoTo: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShouhinKakaku'
+       */
+      shouhinKakaku: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShouhinSuugou'
+       */
+      shouhinSuugou: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnsouKikan'
+       */
+      unsouKikan: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

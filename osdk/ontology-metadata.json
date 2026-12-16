@@ -1,16 +1,25 @@
 {
   "actionTypes": {
-    "kouki-shinsei": {
-      "apiName": "kouki-shinsei",
-      "description": "Submits a new regulatory filing or renewal request and sets status to pending.",
-      "displayName": "Submit Regulatory Filing",
+    "byouin-shouhin-houjuu": {
+      "apiName": "byouin-shouhin-houjuu",
+      "description": "Record a replenishment event for a hospital pharmacy supply item.",
+      "displayName": "Replenish Hospital Supply",
       "operations": [
         {
-          "objectTypeApiName": "KoukiKiroku",
+          "objectTypeApiName": "ByouinShouhin",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,57 +109,278 @@
             }
           }
         },
-        "kesshouBun": {
+        "kikakuKakaku": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "KikakuKakaku",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "saishuuHoujuuBi": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "KesshouBun",
-          "required": false,
+          "displayName": "SaishuuHoujuuBi",
+          "required": true,
           "typeClasses": []
         },
-        "kourokuShurui": {
+        "shouhinCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KourokuShurui",
+          "displayName": "ShouhinCode",
           "required": true,
           "typeClasses": []
         },
-        "shinsaBun": {
+        "shousouKaisuu": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ShousouKaisuu",
+          "required": false,
+          "typeClasses": []
+        },
+        "tankaiKikaku": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TankaiKikaku",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ShinsaBun",
+          "displayName": "UpdatedAt",
           "required": false,
           "typeClasses": []
         },
-        "shinsaKesshou": {
+        "validationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShinsaKesshou",
+          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         },
-        "shoukanBango": {
+        "zaikoSuugou": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ZaikoSuugou",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.byouin-shouhin-houjuu",
+      "status": "ACTIVE"
+    },
+    "kouki-shinsei": {
+      "apiName": "kouki-shinsei",
+      "description": "Submit a regulatory approval or renewal application for a Kampo product to PMDA.",
+      "displayName": "File Approval Application",
+      "operations": [
+        {
+          "objectTypeApiName": "KoukiKiroku",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShoukanBango",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
-        "shoukanSha": {
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShoukanSha",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shinsaKekka": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShinsaKekka",
+          "required": false,
+          "typeClasses": []
+        },
+        "shinseiBangou": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShinseiBangou",
+          "required": true,
+          "typeClasses": []
+        },
+        "shinseiBi": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ShinseiBi",
+          "required": true,
+          "typeClasses": []
+        },
+        "shinseiBunrui": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShinseiBunrui",
+          "required": true,
+          "typeClasses": []
+        },
+        "shouhinBi": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ShouhinBi",
+          "required": false,
+          "typeClasses": []
+        },
+        "shouhinKikan": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ShouhinKikan",
           "required": false,
           "typeClasses": []
         },
@@ -178,8 +408,8 @@
     },
     "kuzuri-koushin": {
       "apiName": "kuzuri-koushin",
-      "description": "Updates the inventory count and last-update timestamp for a supply chain node.",
-      "displayName": "Update Supply Chain Inventory",
+      "description": "Update the status or parameters of an existing distribution chain record.",
+      "displayName": "Update Distribution Chain",
       "operations": [
         {
           "objectTypeApiName": "KuzuriChain",
@@ -187,21 +417,21 @@
         }
       ],
       "parameters": {
-        "chainMeisho": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChainMeisho",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "chainShurui": {
+        "chainMeishou": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChainShurui",
+          "displayName": "ChainMeishou",
           "required": true,
           "typeClasses": []
         },
@@ -294,40 +524,67 @@
             }
           }
         },
-        "kikouStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "KikouStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "saishuuKoushin": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SaishuuKoushin",
-          "required": false,
-          "typeClasses": []
-        },
-        "shozaiKoosu": {
+        "kankatsuKikan": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ShozaiKoosu",
+          "displayName": "KankatsuKikan",
           "required": false,
           "typeClasses": []
         },
-        "tokyoTo": {
+        "keizaiBi": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "KeizaiBi",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TokyoTo",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shouhinKakaku": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ShouhinKakaku",
+          "required": false,
+          "typeClasses": []
+        },
+        "shouhinSuugou": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ShouhinSuugou",
           "required": true,
+          "typeClasses": []
+        },
+        "unsouKikan": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "UnsouKikan",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +611,7 @@
     },
     "rinshou-kaishi": {
       "apiName": "rinshou-kaishi",
-      "description": "Creates a new clinical study record and sets its status to active with a start date.",
+      "description": "Open a new clinical study record for efficacy or safety evaluation of a Kampo product.",
       "displayName": "Initiate Clinical Study",
       "operations": [
         {
@@ -363,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,58 +718,76 @@
             }
           }
         },
-        "kenkyuuMeisho": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "KenkyuuMeisho",
-          "required": true,
-          "typeClasses": []
-        },
-        "shikenBango": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShikenBango",
-          "required": true,
-          "typeClasses": []
-        },
-        "shikenKaidan": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShikenKaidan",
-          "required": false,
-          "typeClasses": []
-        },
-        "shikenKaishi": {
+        "kaishiBi": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ShikenKaishi",
-          "required": false,
+          "displayName": "KaishiBi",
+          "required": true,
           "typeClasses": []
         },
-        "shikenShuuryou": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ShikenShuuryou",
-          "required": false,
-          "typeClasses": []
-        },
-        "shikenSoudan": {
+        "kanjaSuugou": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ShikenSoudan",
+          "displayName": "KanjaSuugou",
+          "required": false,
+          "typeClasses": []
+        },
+        "kenkyuuMeishou": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "KenkyuuMeishou",
           "required": true,
+          "typeClasses": []
+        },
+        "kenkyuuShurui": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "KenkyuuShurui",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shouhinKakaku": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ShouhinKakaku",
+          "required": false,
+          "typeClasses": []
+        },
+        "shuuryouBi": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ShuuryouBi",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,8 +814,8 @@
     },
     "seihin-touroku": {
       "apiName": "seihin-touroku",
-      "description": "Registers a new pharmaceutical or Kampo product into the catalog with initial regulatory metadata.",
-      "displayName": "Register Product",
+      "description": "Create a new Kampo product registration record with initial regulatory classification and formulation details.",
+      "displayName": "Register Kampo Product",
       "operations": [
         {
           "objectTypeApiName": "KampoSeihin",
@@ -539,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -628,48 +921,66 @@
             }
           }
         },
-        "katsuyaku": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Katsuyaku",
-          "required": false,
-          "typeClasses": []
-        },
-        "romajiMeisho": {
+        "kampoRui": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RomajiMeisho",
+          "displayName": "KampoRui",
           "required": true,
           "typeClasses": []
         },
-        "seihinMeisho": {
+        "kikaku": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeihinMeisho",
-          "required": true,
-          "typeClasses": []
-        },
-        "seisakuKaisha": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SeisakuKaisha",
+          "displayName": "Kikaku",
           "required": false,
           "typeClasses": []
         },
-        "shoutouhi": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "seihinMeishou": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SeihinMeishou",
+          "required": true,
+          "typeClasses": []
+        },
+        "shouhiKakaku": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "Shoutouhi",
+          "displayName": "ShouhiKakaku",
+          "required": false,
+          "typeClasses": []
+        },
+        "tourokuBi": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TourokuBi",
           "required": false,
           "typeClasses": []
         },
@@ -691,12 +1002,12 @@
           "required": true,
           "typeClasses": []
         },
-        "zaikeiBango": {
+        "zaiKenSuugou": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ZaikeiBango",
+          "displayName": "ZaiKenSuugou",
           "required": true,
           "typeClasses": []
         }
@@ -706,22 +1017,22 @@
     },
     "shouhai-toroku": {
       "apiName": "shouhai-toroku",
-      "description": "Logs a pharmacy dispensation event with prescription details and cost.",
-      "displayName": "Record Dispensation",
+      "description": "Create a regulatory recall registration for a Kampo product requiring market withdrawal.",
+      "displayName": "Register Recall",
       "operations": [
         {
-          "objectTypeApiName": "ByouinShouhin",
+          "objectTypeApiName": "ShouhaiToroku",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "byouinMeisho": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ByouinMeisho",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -813,48 +1124,75 @@
             }
           }
         },
-        "shouhaiBango": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShouhaiBango",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shouhaiBangou": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShouhaiBangou",
           "required": true,
           "typeClasses": []
         },
-        "shouhaiBun": {
+        "shouhaiBi": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ShouhaiBun",
-          "required": false,
-          "typeClasses": []
-        },
-        "shouhaiKaisuu": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ShouhaiKaisuu",
+          "displayName": "ShouhaiBi",
           "required": true,
           "typeClasses": []
         },
-        "shouhiKakaku": {
+        "shouhaiKakaku": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ShouhiKakaku",
+          "displayName": "ShouhaiKakaku",
           "required": false,
           "typeClasses": []
         },
-        "shouhiShaMeisho": {
+        "shouhaiKikan": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ShouhaiKikan",
+          "required": false,
+          "typeClasses": []
+        },
+        "shouhaiRui": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShouhiShaMeisho",
+          "displayName": "ShouhaiRui",
+          "required": true,
+          "typeClasses": []
+        },
+        "shouhaiSuugou": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ShouhaiSuugou",
           "required": false,
           "typeClasses": []
         },
@@ -883,117 +1221,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-pharma under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ByouinShouhin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,12 +1332,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "chainNode",
-          "cardinality": "ONE",
-          "displayName": "chainNode",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KuzuriChain.kuzuri-shouhai-tsuzoku.ByouinShouhin",
-          "objectTypeApiName": "KuzuriChain",
+          "apiName": "seihin",
+          "cardinality": "MANY",
+          "displayName": "seihin",
+          "linkTypeRid": "ri.ByouinShouhin.byouin-shouhin-seihin.KampoSeihin",
+          "objectTypeApiName": "KampoSeihin",
           "status": "ACTIVE"
         }
       ],
@@ -1015,8 +1344,8 @@
         "aliases": [],
         "apiName": "ByouinShouhin",
         "datasources": [],
-        "description": "A pharmacy dispensing or prescription fulfillment record.",
-        "displayName": "Pharmacy Dispensation",
+        "description": "A pharmaceutical supply item tracked within a hospital or clinic pharmacy inventory system.",
+        "displayName": "Hospital Supply Item",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1025,12 +1354,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "byouinMeisho": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ByouinMeisho",
-            "rid": "ri.ByouinShouhin.byouinMeisho",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ByouinShouhin.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1097,60 +1426,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shouhaiBango": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShouhaiBango",
-            "rid": "ri.ByouinShouhin.shouhaiBango",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shouhaiBun": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShouhaiBun",
-            "rid": "ri.ByouinShouhin.shouhaiBun",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shouhaiKaisuu": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ShouhaiKaisuu",
-            "rid": "ri.ByouinShouhin.shouhaiKaisuu",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shouhiKakaku": {
+          "kikakuKakaku": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ShouhiKakaku",
-            "rid": "ri.ByouinShouhin.shouhiKakaku",
+            "displayName": "KikakuKakaku",
+            "rid": "ri.ByouinShouhin.kikakuKakaku",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shouhiShaMeisho": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShouhiShaMeisho",
-            "rid": "ri.ByouinShouhin.shouhiShaMeisho",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ByouinShouhin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ByouinShouhin.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "saishuuHoujuuBi": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SaishuuHoujuuBi",
+            "rid": "ri.ByouinShouhin.saishuuHoujuuBi",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhinCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShouhinCode",
+            "rid": "ri.ByouinShouhin.shouhinCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shousouKaisuu": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ShousouKaisuu",
+            "rid": "ri.ByouinShouhin.shousouKaisuu",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tankaiKikaku": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TankaiKikaku",
+            "rid": "ri.ByouinShouhin.tankaiKikaku",
             "status": {
               "type": "active"
             },
@@ -1180,6 +1533,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "zaikoSuugou": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ZaikoSuugou",
+            "rid": "ri.ByouinShouhin.zaikoSuugou",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ByouinShouhin",
@@ -1191,7 +1556,7 @@
     "KampoSeihin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1200,27 +1565,62 @@
       },
       "linkTypes": [
         {
-          "apiName": "kenkyuuRecords",
+          "apiName": "koukiKiroku",
           "cardinality": "MANY",
-          "displayName": "kenkyuuRecords",
-          "linkTypeRid": "ri.KampoSeihin.seihin-rinshou-kanketsu.RinshouKyouju",
-          "objectTypeApiName": "RinshouKyouju",
+          "displayName": "koukiKiroku",
+          "linkTypeRid": "ri.KampoSeihin.seihin-kouki.KoukiKiroku",
+          "objectTypeApiName": "KoukiKiroku",
           "status": "ACTIVE"
         },
         {
-          "apiName": "chainNodes",
+          "apiName": "kuzuriChain",
           "cardinality": "MANY",
-          "displayName": "chainNodes",
-          "linkTypeRid": "ri.KampoSeihin.seihin-kuzuri-tsuizoku.KuzuriChain",
+          "displayName": "kuzuriChain",
+          "linkTypeRid": "ri.KampoSeihin.seihin-kuzuri.KuzuriChain",
           "objectTypeApiName": "KuzuriChain",
           "status": "ACTIVE"
         },
         {
-          "apiName": "koukiRecords",
+          "apiName": "rinshouKyouju",
           "cardinality": "MANY",
-          "displayName": "koukiRecords",
-          "linkTypeRid": "ri.KampoSeihin.seihin-kouki-kiroku.KoukiKiroku",
-          "objectTypeApiName": "KoukiKiroku",
+          "displayName": "rinshouKyouju",
+          "linkTypeRid": "ri.KampoSeihin.seihin-rinshou.RinshouKyouju",
+          "objectTypeApiName": "RinshouKyouju",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "byouinShouhin",
+          "cardinality": "ONE",
+          "displayName": "byouinShouhin",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ByouinShouhin.byouin-shouhin-seihin.KampoSeihin",
+          "objectTypeApiName": "ByouinShouhin",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "shouhaiToroku",
+          "cardinality": "MANY",
+          "displayName": "shouhaiToroku",
+          "linkTypeRid": "ri.KampoSeihin.seihin-shouhai.ShouhaiToroku",
+          "objectTypeApiName": "ShouhaiToroku",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.pharma-kampo-kanri-to-repository-anchor.KampoSeihin",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.pharma-kampo-kanri-to-canonical-parent.KampoSeihin",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1228,7 +1628,7 @@
         "aliases": [],
         "apiName": "KampoSeihin",
         "datasources": [],
-        "description": "A traditional Japanese herbal medicine (Kampo) or pharmaceutical product managed in the Itonami catalog.",
+        "description": "A registered traditional Japanese medicine (Kampo) product with regulatory classification and formulation details.",
         "displayName": "Kampo Product",
         "icon": {
           "color": "#2D72D2",
@@ -1238,6 +1638,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KampoSeihin.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1298,60 +1710,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "katsuyaku": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Katsuyaku",
-            "rid": "ri.KampoSeihin.katsuyaku",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "romajiMeisho": {
+          "kampoRui": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RomajiMeisho",
-            "rid": "ri.KampoSeihin.romajiMeisho",
+            "displayName": "KampoRui",
+            "rid": "ri.KampoSeihin.kampoRui",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seihinMeisho": {
+          "kikaku": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeihinMeisho",
-            "rid": "ri.KampoSeihin.seihinMeisho",
+            "displayName": "Kikaku",
+            "rid": "ri.KampoSeihin.kikaku",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seisakuKaisha": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeisakuKaisha",
-            "rid": "ri.KampoSeihin.seisakuKaisha",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KampoSeihin.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shoutouhi": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KampoSeihin.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seihinMeishou": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SeihinMeishou",
+            "rid": "ri.KampoSeihin.seihinMeishou",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhiKakaku": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Shoutouhi",
-            "rid": "ri.KampoSeihin.shoutouhi",
+            "displayName": "ShouhiKakaku",
+            "rid": "ri.KampoSeihin.shouhiKakaku",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tourokuBi": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TourokuBi",
+            "rid": "ri.KampoSeihin.tourokuBi",
             "status": {
               "type": "active"
             },
@@ -1382,12 +1818,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "zaikeiBango": {
+          "zaiKenSuugou": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ZaikeiBango",
-            "rid": "ri.KampoSeihin.zaikeiBango",
+            "displayName": "ZaiKenSuugou",
+            "rid": "ri.KampoSeihin.zaiKenSuugou",
             "status": {
               "type": "active"
             },
@@ -1404,7 +1840,7 @@
     "KoukiKiroku": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1413,21 +1849,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "seihinRecord",
+          "apiName": "seihin",
           "cardinality": "ONE",
-          "displayName": "seihinRecord",
+          "displayName": "seihin",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KampoSeihin.seihin-kouki-kiroku.KoukiKiroku",
+          "linkTypeRid": "ri.KampoSeihin.seihin-kouki.KoukiKiroku",
           "objectTypeApiName": "KampoSeihin",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "kenkyuuRecord",
-          "cardinality": "ONE",
-          "displayName": "kenkyuuRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RinshouKyouju.rinshou-kouki-kanketsu.KoukiKiroku",
-          "objectTypeApiName": "RinshouKyouju",
           "status": "ACTIVE"
         }
       ],
@@ -1435,8 +1862,8 @@
         "aliases": [],
         "apiName": "KoukiKiroku",
         "datasources": [],
-        "description": "A regulatory filing, inspection, or compliance record for pharmaceutical products.",
-        "displayName": "Regulatory Record",
+        "description": "A regulatory approval or renewal record filed with PMDA for a Kampo product.",
+        "displayName": "Regulatory Approval Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1445,6 +1872,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KoukiKiroku.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1505,72 +1944,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kesshouBun": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KoukiKiroku.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KoukiKiroku.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shinsaKekka": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShinsaKekka",
+            "rid": "ri.KoukiKiroku.shinsaKekka",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shinseiBangou": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShinseiBangou",
+            "rid": "ri.KoukiKiroku.shinseiBangou",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shinseiBi": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "KesshouBun",
-            "rid": "ri.KoukiKiroku.kesshouBun",
+            "displayName": "ShinseiBi",
+            "rid": "ri.KoukiKiroku.shinseiBi",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kourokuShurui": {
+          "shinseiBunrui": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KourokuShurui",
-            "rid": "ri.KoukiKiroku.kourokuShurui",
+            "displayName": "ShinseiBunrui",
+            "rid": "ri.KoukiKiroku.shinseiBunrui",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shinsaBun": {
+          "shouhinBi": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ShinsaBun",
-            "rid": "ri.KoukiKiroku.shinsaBun",
+            "displayName": "ShouhinBi",
+            "rid": "ri.KoukiKiroku.shouhinBi",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shinsaKesshou": {
+          "shouhinKikan": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "ShinsaKesshou",
-            "rid": "ri.KoukiKiroku.shinsaKesshou",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shoukanBango": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShoukanBango",
-            "rid": "ri.KoukiKiroku.shoukanBango",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shoukanSha": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShoukanSha",
-            "rid": "ri.KoukiKiroku.shoukanSha",
+            "displayName": "ShouhinKikan",
+            "rid": "ri.KoukiKiroku.shouhinKikan",
             "status": {
               "type": "active"
             },
@@ -1611,7 +2074,7 @@
     "KuzuriChain": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1620,20 +2083,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "seihinRecord",
+          "apiName": "seihin",
           "cardinality": "ONE",
-          "displayName": "seihinRecord",
+          "displayName": "seihin",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KampoSeihin.seihin-kuzuri-tsuizoku.KuzuriChain",
+          "linkTypeRid": "ri.KampoSeihin.seihin-kuzuri.KuzuriChain",
           "objectTypeApiName": "KampoSeihin",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "shouhinRecords",
-          "cardinality": "MANY",
-          "displayName": "shouhinRecords",
-          "linkTypeRid": "ri.KuzuriChain.kuzuri-shouhai-tsuzoku.ByouinShouhin",
-          "objectTypeApiName": "ByouinShouhin",
           "status": "ACTIVE"
         }
       ],
@@ -1641,8 +2096,8 @@
         "aliases": [],
         "apiName": "KuzuriChain",
         "datasources": [],
-        "description": "A distribution or supply chain node tracking pharmaceutical logistics.",
-        "displayName": "Supply Chain Node",
+        "description": "A supply-chain distribution chain tracking movement of Kampo products from manufacturer to dispensing point.",
+        "displayName": "Distribution Chain",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1651,24 +2106,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chainMeisho": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChainMeisho",
-            "rid": "ri.KuzuriChain.chainMeisho",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KuzuriChain.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chainShurui": {
+          "chainMeishou": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChainShurui",
-            "rid": "ri.KuzuriChain.chainShurui",
+            "displayName": "ChainMeishou",
+            "rid": "ri.KuzuriChain.chainMeishou",
             "status": {
               "type": "active"
             },
@@ -1735,48 +2190,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kikouStatus": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "KikouStatus",
-            "rid": "ri.KuzuriChain.kikouStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "saishuuKoushin": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SaishuuKoushin",
-            "rid": "ri.KuzuriChain.saishuuKoushin",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shozaiKoosu": {
+          "kankatsuKikan": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ShozaiKoosu",
-            "rid": "ri.KuzuriChain.shozaiKoosu",
+            "displayName": "KankatsuKikan",
+            "rid": "ri.KuzuriChain.kankatsuKikan",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokyoTo": {
+          "keizaiBi": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "KeizaiBi",
+            "rid": "ri.KuzuriChain.keizaiBi",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TokyoTo",
-            "rid": "ri.KuzuriChain.tokyoTo",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KuzuriChain.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KuzuriChain.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhinKakaku": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ShouhinKakaku",
+            "rid": "ri.KuzuriChain.shouhinKakaku",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhinSuugou": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ShouhinSuugou",
+            "rid": "ri.KuzuriChain.shouhinSuugou",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unsouKikan": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "UnsouKikan",
+            "rid": "ri.KuzuriChain.unsouKikan",
             "status": {
               "type": "active"
             },
@@ -1817,7 +2308,7 @@
     "RinshouKyouju": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1826,20 +2317,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "seihinRecord",
+          "apiName": "seihin",
           "cardinality": "ONE",
-          "displayName": "seihinRecord",
+          "displayName": "seihin",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KampoSeihin.seihin-rinshou-kanketsu.RinshouKyouju",
+          "linkTypeRid": "ri.KampoSeihin.seihin-rinshou.RinshouKyouju",
           "objectTypeApiName": "KampoSeihin",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "koukiRecords",
-          "cardinality": "MANY",
-          "displayName": "koukiRecords",
-          "linkTypeRid": "ri.RinshouKyouju.rinshou-kouki-kanketsu.KoukiKiroku",
-          "objectTypeApiName": "KoukiKiroku",
           "status": "ACTIVE"
         }
       ],
@@ -1847,7 +2330,7 @@
         "aliases": [],
         "apiName": "RinshouKyouju",
         "datasources": [],
-        "description": "A clinical trial or research study associated with pharmaceutical products.",
+        "description": "A clinical study or trial record associated with Kampo product efficacy and safety evaluation.",
         "displayName": "Clinical Study",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2340,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RinshouKyouju.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1917,72 +2412,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kenkyuuMeisho": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "KenkyuuMeisho",
-            "rid": "ri.RinshouKyouju.kenkyuuMeisho",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shikenBango": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShikenBango",
-            "rid": "ri.RinshouKyouju.shikenBango",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shikenKaidan": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShikenKaidan",
-            "rid": "ri.RinshouKyouju.shikenKaidan",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shikenKaishi": {
+          "kaishiBi": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ShikenKaishi",
-            "rid": "ri.RinshouKyouju.shikenKaishi",
+            "displayName": "KaishiBi",
+            "rid": "ri.RinshouKyouju.kaishiBi",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shikenShuuryou": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShikenShuuryou",
-            "rid": "ri.RinshouKyouju.shikenShuuryou",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shikenSoudan": {
+          "kanjaSuugou": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ShikenSoudan",
-            "rid": "ri.RinshouKyouju.shikenSoudan",
+            "displayName": "KanjaSuugou",
+            "rid": "ri.RinshouKyouju.kanjaSuugou",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "kenkyuuMeishou": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "KenkyuuMeishou",
+            "rid": "ri.RinshouKyouju.kenkyuuMeishou",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "kenkyuuShurui": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "KenkyuuShurui",
+            "rid": "ri.RinshouKyouju.kenkyuuShurui",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RinshouKyouju.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RinshouKyouju.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhinKakaku": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ShouhinKakaku",
+            "rid": "ri.RinshouKyouju.shouhinKakaku",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shuuryouBi": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ShuuryouBi",
+            "rid": "ri.RinshouKyouju.shuuryouBi",
             "status": {
               "type": "active"
             },
@@ -2019,54 +2538,410 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "ShouhaiToroku": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "seihin",
+          "cardinality": "ONE",
+          "displayName": "seihin",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KampoSeihin.seihin-shouhai.ShouhaiToroku",
+          "objectTypeApiName": "KampoSeihin",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ShouhaiToroku",
+        "datasources": [],
+        "description": "A regulatory recall registration record for a Kampo product requiring market withdrawal or corrective action.",
+        "displayName": "Recall Registration",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShouhaiToroku.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ShouhaiToroku.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ShouhaiToroku.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShouhaiToroku.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ShouhaiToroku.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ShouhaiToroku.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShouhaiToroku.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShouhaiToroku.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhaiBangou": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShouhaiBangou",
+            "rid": "ri.ShouhaiToroku.shouhaiBangou",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhaiBi": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ShouhaiBi",
+            "rid": "ri.ShouhaiToroku.shouhaiBi",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhaiKakaku": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ShouhaiKakaku",
+            "rid": "ri.ShouhaiToroku.shouhaiKakaku",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhaiKikan": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ShouhaiKikan",
+            "rid": "ri.ShouhaiToroku.shouhaiKikan",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhaiRui": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShouhaiRui",
+            "rid": "ri.ShouhaiToroku.shouhaiRui",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shouhaiSuugou": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ShouhaiSuugou",
+            "rid": "ri.ShouhaiToroku.shouhaiSuugou",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ShouhaiToroku.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ShouhaiToroku.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ShouhaiToroku",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "pharmaKampoKanriGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "pharmaKampoKanriGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.pharma-kampo-kanri-to-repository-anchor.KampoSeihin",
+          "objectTypeApiName": "KampoSeihin",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "pharmaKampoKanriDomainItems",
+          "cardinality": "MANY",
+          "displayName": "pharmaKampoKanriDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.pharma-kampo-kanri-to-canonical-parent.KampoSeihin",
+          "objectTypeApiName": "KampoSeihin",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiPharma",
-    "description": "Domain ontology for pharmaceutical product lifecycle tracking, regulatory compliance, and clinical supply chain management within the Itonami Pharma platform.",
-    "displayName": "Pharma Ritsureki Ontology",
+    "description": "Domain ontology for traditional Japanese medicine (Kampo) product lifecycle management covering registration, dispensing, recall, and supply-chain traceability.",
+    "displayName": "Pharma Kanri Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-pharma-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

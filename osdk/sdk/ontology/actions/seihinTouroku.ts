@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace seihinTouroku {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,35 +47,47 @@ export namespace seihinTouroku {
       nullable: false;
       type: 'string';
     };
-    katsuyaku: {
-      displayName: 'Katsuyaku';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    romajiMeisho: {
-      displayName: 'RomajiMeisho';
+    kampoRui: {
+      displayName: 'KampoRui';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    seihinMeisho: {
-      displayName: 'SeihinMeisho';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    seisakuKaisha: {
-      displayName: 'SeisakuKaisha';
+    kikaku: {
+      displayName: 'Kikaku';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    shoutouhi: {
-      displayName: 'Shoutouhi';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    seihinMeishou: {
+      displayName: 'SeihinMeishou';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    shouhiKakaku: {
+      displayName: 'ShouhiKakaku';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    tourokuBi: {
+      displayName: 'TourokuBi';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,8 +101,8 @@ export namespace seihinTouroku {
       nullable: false;
       type: 'string';
     };
-    zaikeiBango: {
-      displayName: 'ZaikeiBango';
+    zaiKenSuugou: {
+      displayName: 'ZaiKenSuugou';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,9 +110,11 @@ export namespace seihinTouroku {
   };
 
   /**
-   * Registers a new pharmaceutical or Kampo product into the catalog with initial regulatory metadata.
+   * Create a new Kampo product registration record with initial regulatory classification and formulation details.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,27 +125,31 @@ export namespace seihinTouroku {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly katsuyaku?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly kampoRui: ActionParam.PrimitiveType<'string'>;
 
-    readonly romajiMeisho: ActionParam.PrimitiveType<'string'>;
+    readonly kikaku?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly seihinMeisho: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly seisakuKaisha?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shoutouhi?: ActionParam.PrimitiveType<'double'> | null;
+    readonly seihinMeishou: ActionParam.PrimitiveType<'string'>;
+
+    readonly shouhiKakaku?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly tourokuBi?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly zaikeiBango: ActionParam.PrimitiveType<'string'>;
+    readonly zaiKenSuugou: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new pharmaceutical or Kampo product into the catalog with initial regulatory metadata.
+     * Create a new Kampo product registration record with initial regulatory classification and formulation details.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: seihinTouroku.Params,
@@ -140,31 +164,34 @@ export namespace seihinTouroku {
 }
 
 /**
- * Registers a new pharmaceutical or Kampo product into the catalog with initial regulatory metadata.
+ * Create a new Kampo product registration record with initial regulatory classification and formulation details.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [katsuyaku]
- * @param {ActionParam.PrimitiveType<"string">} romajiMeisho
- * @param {ActionParam.PrimitiveType<"string">} seihinMeisho
- * @param {ActionParam.PrimitiveType<"string">} [seisakuKaisha]
- * @param {ActionParam.PrimitiveType<"double">} [shoutouhi]
+ * @param {ActionParam.PrimitiveType<"string">} kampoRui
+ * @param {ActionParam.PrimitiveType<"string">} [kikaku]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} seihinMeishou
+ * @param {ActionParam.PrimitiveType<"double">} [shouhiKakaku]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [tourokuBi]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} zaikeiBango
+ * @param {ActionParam.PrimitiveType<"string">} zaiKenSuugou
  */
 export interface seihinTouroku extends ActionDefinition<seihinTouroku.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'seihinTouroku';
-    description: 'Registers a new pharmaceutical or Kampo product into the catalog with initial regulatory metadata.';
-    displayName: 'Register Product';
+    description: 'Create a new Kampo product registration record with initial regulatory classification and formulation details.';
+    displayName: 'Register Kampo Product';
     modifiedEntities: {
       KampoSeihin: {
         created: true;

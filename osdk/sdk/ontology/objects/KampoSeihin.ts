@@ -1,9 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RinshouKyouju } from './RinshouKyouju.js';
-import type { KuzuriChain } from './KuzuriChain.js';
 import type { KoukiKiroku } from './KoukiKiroku.js';
+import type { KuzuriChain } from './KuzuriChain.js';
+import type { RinshouKyouju } from './RinshouKyouju.js';
+import type { ByouinShouhin } from './ByouinShouhin.js';
+import type { ShouhaiToroku } from './ShouhaiToroku.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +23,40 @@ import type {
 
 export namespace KampoSeihin {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'katsuyaku'
-    | 'romajiMeisho'
-    | 'seihinMeisho'
-    | 'seisakuKaisha'
-    | 'shoutouhi'
+    | 'kampoRui'
+    | 'kikaku'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'seihinMeishou'
+    | 'shouhiKakaku'
+    | 'tourokuBi'
     | 'updatedAt'
     | 'validationDigest'
-    | 'zaikeiBango';
+    | 'zaiKenSuugou';
 
   export interface Links {
-    readonly chainNodes: KuzuriChain.ObjectSet;
-    readonly kenkyuuRecords: RinshouKyouju.ObjectSet;
-    readonly koukiRecords: KoukiKiroku.ObjectSet;
+    readonly byouinShouhin: $SingleLinkAccessor<ByouinShouhin>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly koukiKiroku: KoukiKiroku.ObjectSet;
+    readonly kuzuriChain: KuzuriChain.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly rinshouKyouju: RinshouKyouju.ObjectSet;
+    readonly shouhaiToroku: ShouhaiToroku.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,33 +90,45 @@ export namespace KampoSeihin {
     /**
      *   property status: active
      *
-     *   display name: 'Katsuyaku'
+     *   display name: 'KampoRui'
      */
-    readonly katsuyaku: $PropType['boolean'] | undefined;
+    readonly kampoRui: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RomajiMeisho'
+     *   display name: 'Kikaku'
      */
-    readonly romajiMeisho: $PropType['string'] | undefined;
+    readonly kikaku: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeihinMeisho'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly seihinMeisho: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeisakuKaisha'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly seisakuKaisha: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Shoutouhi'
+     *   display name: 'SeihinMeishou'
      */
-    readonly shoutouhi: $PropType['double'] | undefined;
+    readonly seihinMeishou: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShouhiKakaku'
+     */
+    readonly shouhiKakaku: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TourokuBi'
+     */
+    readonly tourokuBi: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -115,9 +144,9 @@ export namespace KampoSeihin {
     /**
      *   property status: active
      *
-     *   display name: 'ZaikeiBango'
+     *   display name: 'ZaiKenSuugou'
      */
-    readonly zaikeiBango: $PropType['string'] | undefined;
+    readonly zaiKenSuugou: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +177,7 @@ export interface KampoSeihin extends $ObjectTypeDefinition {
     strictProps: KampoSeihin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KampoSeihin';
-    description: 'A traditional Japanese herbal medicine (Kampo) or pharmaceutical product managed in the Itonami catalog.';
+    description: 'A registered traditional Japanese medicine (Kampo) product with regulatory classification and formulation details.';
     displayName: 'Kampo Product';
     icon: {
       type: 'blueprint';
@@ -157,20 +186,30 @@ export interface KampoSeihin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chainNodes: $ObjectMetadata.Link<KuzuriChain, true>;
-      kenkyuuRecords: $ObjectMetadata.Link<RinshouKyouju, true>;
-      koukiRecords: $ObjectMetadata.Link<KoukiKiroku, true>;
+      byouinShouhin: $ObjectMetadata.Link<ByouinShouhin, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      koukiKiroku: $ObjectMetadata.Link<KoukiKiroku, true>;
+      kuzuriChain: $ObjectMetadata.Link<KuzuriChain, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      rinshouKyouju: $ObjectMetadata.Link<RinshouKyouju, true>;
+      shouhaiToroku: $ObjectMetadata.Link<ShouhaiToroku, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +243,45 @@ export interface KampoSeihin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Katsuyaku'
+       *   display name: 'KampoRui'
        */
-      katsuyaku: $PropertyDef<'boolean', 'nullable', 'single'>;
+      kampoRui: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RomajiMeisho'
+       *   display name: 'Kikaku'
        */
-      romajiMeisho: $PropertyDef<'string', 'nullable', 'single'>;
+      kikaku: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeihinMeisho'
+       *   display name: 'OntologyVerificationState'
        */
-      seihinMeisho: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeisakuKaisha'
+       *   display name: 'RepositoryAnchorId'
        */
-      seisakuKaisha: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Shoutouhi'
+       *   display name: 'SeihinMeishou'
        */
-      shoutouhi: $PropertyDef<'double', 'nullable', 'single'>;
+      seihinMeishou: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShouhiKakaku'
+       */
+      shouhiKakaku: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TourokuBi'
+       */
+      tourokuBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,9 +297,9 @@ export interface KampoSeihin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ZaikeiBango'
+       *   display name: 'ZaiKenSuugou'
        */
-      zaikeiBango: $PropertyDef<'string', 'nullable', 'single'>;
+      zaiKenSuugou: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KampoSeihin';
     status: 'ACTIVE';
